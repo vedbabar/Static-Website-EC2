@@ -1,6 +1,6 @@
 # Static Website Deployment on AWS EC2 (Ubuntu)
 
-This project demonstrates how to design and deploy a static website on a cloud virtual machine using Amazon EC2. The server is configured to be publicly accessible and supports remote updates via SSH.
+This project demonstrates how to design and deploy a static website on a cloud virtual machine using Amazon EC2. The server is configured to be publicly accessible and supports remote updates using multiple methods.
 
 ---
 
@@ -111,18 +111,58 @@ In AWS console, ensure:
 
 ---
 
-## Step 8: Enable Remote Updates
+## Step 8: Remote Update Methods
 
-Edit website remotely using SSH:
+### Method 1: SSH (Direct Editing)
 
 ```bash
 nano /var/www/html/index.html
 ```
 
-Changes will reflect instantly on the live website.
+- Edit files directly on the server
+- Changes reflect instantly on the live website
+
+---
+
+### Method 2: SCP (File Transfer)
+
+From your local machine:
+
+```bash
+scp -i your-key.pem index.html ubuntu@<public-ip>:/home/ubuntu
+```
+
+Move file to web directory:
+
+```bash
+mv index.html /var/www/html/
+```
+
+---
+
+### Method 3: Git Deployment
+
+Install Git:
+
+```bash
+sudo apt install git -y
+```
+
+Clone your repository:
+
+```bash
+cd /var/www/html
+git clone https://github.com/<your-username>/<repo-name>.git .
+```
+
+For updates:
+
+```bash
+git pull
+```
 
 ---
 
 ## Conclusion
 
-A static website is successfully deployed on an Ubuntu EC2 instance. The server is publicly accessible and supports remote updates via SSH.
+A static website is successfully deployed on an Ubuntu EC2 instance. The server is publicly accessible and can be updated remotely using SSH, SCP, or Git.
